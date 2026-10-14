@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.net.URI;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -35,7 +36,8 @@ public class ApiExceptionHandler {
 
         problem.setTitle("Invalid telemetry payload");
         problem.setType(
-                URI.create("https://example.com/problems/invalid-telemetry"));
+                Objects.requireNonNull(
+                        URI.create("https://example.com/problems/invalid-telemetry")));
 
         return problem;
     }

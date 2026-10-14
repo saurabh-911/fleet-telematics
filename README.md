@@ -1,6 +1,6 @@
 # Real-Time IoT Fleet Telematics Platform (Spring Boot)
 
-Java 21 + Spring Boot REST ingestion service with local JSONL archival by default and optional AWS S3/EventBridge integration.
+Java 25 + Spring Boot REST ingestion service with local JSONL archival by default and optional AWS S3/EventBridge integration.
 
 ## Architecture
 
@@ -10,7 +10,7 @@ AWS mode replaces local archival; it does not write both destinations.
 
 ## Prerequisites
 
-- JDK 21
+- JDK 25
 - Maven 3.9+
 - Node.js 18+ (only for the included simulator)
 - AWS account for cloud integration (optional for local development)
@@ -100,6 +100,7 @@ Set the EventBridge rule target to the SNS topic. Confirm the SNS email subscrip
 Run with these environment variables:
 
 Linux/macOS:
+
 ```bash
 export FLEET_AWS_ENABLED=true
 export AWS_REGION=ap-south-1
@@ -110,6 +111,7 @@ mvn spring-boot:run
 ```
 
 Windows PowerShell:
+
 ```powershell
 $env:FLEET_AWS_ENABLED="true"
 $env:AWS_REGION="ap-south-1"
@@ -133,23 +135,23 @@ java -jar target/fleet-telematics-0.0.1-SNAPSHOT.jar
 
 Copy `.env.example` as a reference for environment variables. Do not commit a file containing real credentials or bucket names that should remain private.
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `SERVER_PORT` | `8080` | HTTP port |
-| `FLEET_LOG_DIRECTORY` | `./logs` | Local JSONL root when AWS mode is disabled |
-| `FLEET_ENGINE_TEMP_THRESHOLD` | `105` | Emergency threshold, strictly greater than this value |
-| `FLEET_AWS_ENABLED` | `false` | Selects S3/EventBridge mode |
-| `AWS_REGION` | `ap-south-1` | AWS SDK region |
-| `FLEET_AWS_S3_BUCKET` | empty | Required when AWS mode is enabled |
-| `FLEET_AWS_S3_PREFIX` | `telemetry` | S3 key prefix |
-| `FLEET_EVENT_BUS_NAME` | `default` | EventBridge event bus |
+| Variable                      | Default      | Meaning                                               |
+| ----------------------------- | ------------ | ----------------------------------------------------- |
+| `SERVER_PORT`                 | `8080`       | HTTP port                                             |
+| `FLEET_LOG_DIRECTORY`         | `./logs`     | Local JSONL root when AWS mode is disabled            |
+| `FLEET_ENGINE_TEMP_THRESHOLD` | `105`        | Emergency threshold, strictly greater than this value |
+| `FLEET_AWS_ENABLED`           | `false`      | Selects S3/EventBridge mode                           |
+| `AWS_REGION`                  | `ap-south-1` | AWS SDK region                                        |
+| `FLEET_AWS_S3_BUCKET`         | empty        | Required when AWS mode is enabled                     |
+| `FLEET_AWS_S3_PREFIX`         | `telemetry`  | S3 key prefix                                         |
+| `FLEET_EVENT_BUS_NAME`        | `default`    | EventBridge event bus                                 |
 
 Emergency records are those with `engineTemp > FLEET_ENGINE_TEMP_THRESHOLD` or status `CRASHED` (case-insensitive after trimming). The API accepts valid records only after the selected archive succeeds; an AWS failure returns an error rather than a false success.
 
 ## 6. AWS deployment outline
 
 1. Build the JAR with `mvn clean package`.
-2. Launch an Amazon Linux 2023 EC2 instance with JDK 21 installed, an IAM instance profile, and an EBS volume mounted for persistent logs.
+2. Launch an Amazon Linux 2023 EC2 instance with JDK 25 installed, an IAM instance profile, and an EBS volume mounted for persistent logs.
 3. Copy the JAR and run it as a `systemd` service on port 8080.
 4. Configure the ALB target group to forward to port 8080 and use `/health` as its health check path.
 5. Bake a tested AMI or use a launch template with repeatable user data.

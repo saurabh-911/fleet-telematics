@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- An EC2 instance or launch template using Java 21.
+- An EC2 instance or launch template using Java 25.
 - An IAM instance profile with least-privilege permissions for the selected S3 bucket/prefix and EventBridge bus.
 - A security group that does not expose port 8080 publicly.
 - An S3 bucket and EventBridge/SNS resources if AWS mode is enabled.
