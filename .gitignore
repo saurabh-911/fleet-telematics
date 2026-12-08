@@ -2,5 +2,8 @@ target/
 logs/
 .env
 .idea/
+.vscode/
+node_modules/
+dashboard/dist/
 *.iml
 .DS_Store

@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "/api/*"
+  to = "http://fleet-telemetry-alb-v2-523567073.ap-south-1.elb.amazonaws.com/api/:splat"
+  status = 200
+  force = true
